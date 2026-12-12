@@ -1,0 +1,473 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python for AI · Field notes</title><style>
+body{margin:0;background:#f5f5ef;color:#162d38;font:17px/1.65 system-ui}main{max-width:820px;padding:4vw;margin:auto}h1,h2{line-height:1.15;letter-spacing:-.04em}h1{font-size:clamp(42px,7vw,76px);margin:16px 0}h2{font-size:34px;margin-top:10px}small,h3{color:#00685d;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:14px}a,summary{color:#00685d;cursor:pointer}section{background:white;padding:clamp(16px,4vw,44px);margin:32px 0;border-radius:14px;border-top:5px solid #108577}pre{font:15px/1.6 Consolas,monospace;padding:17px;overflow:auto;border-radius:6px;background:#eef3f5}pre.out{background:#132f3c;color:#d3f7e8;white-space:pre-wrap;overflow-wrap:anywhere}aside{background:#fff3d9;padding:20px;border-radius:8px}nav{columns:2}nav a{display:block;padding:5px;break-inside:avoid}summary{font-weight:650;margin-top:10px}@media(max-width:620px){nav{columns:1}}@media print{section{break-before:page}pre{white-space:pre-wrap;overflow-wrap:anywhere}details>*{display:block}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style><main id="top"><small>Beginner workbook &nbsp; / &nbsp; 15 lessons</small><h1>Python for AI</h1><b>From your first variable to a trained message classifier</b><p>Start with lessons 1–3. Predict each output, run the code, then change one value and explain the difference. Try each exercise before opening the solution. Spend 20–30 minutes on one lesson at a time.</p><p>Week 1 · Learn the basics and clean data (01–05).<br>Week 2 · Build reusable code and handle files (06–11).<br>Week 3 · Connect programs and evaluate a model (12–15).</p><p>For scripts, open PowerShell in the extracted Python_for_AI folder. Run python lesson_01.py. The first seven lessons need only Python 3.10 or newer. Each solution file runs the example first, followed by the answer. For example, run python answer_01.py.</p><p>Before lesson 08, run these commands once. Internet access is needed to install packages. For later lessons change the filename on the last line.</p><pre>python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe lesson_08.py</pre><p>Prefer a notebook? Open Python_for_AI.ipynb in Jupyter or Colab and run the cells in order. It includes its own setup cell.</p><nav><a href="#l1">01 &nbsp; Your first prediction</a><a href="#l2">02 &nbsp; Decisions and loops</a><a href="#l3">03 &nbsp; Functions you can reuse</a><a href="#l4">04 &nbsp; Choosing a data structure</a><a href="#l5">05 &nbsp; Cleaning a batch of text</a><a href="#l6">06 &nbsp; Iterators, generators and decorators</a><a href="#l7">07 &nbsp; Classes and model objects</a><a href="#l8">08 &nbsp; Environments and dependencies</a><a href="#l9">09 &nbsp; Handling bad input</a><a href="#l10">10 &nbsp; Files for datasets and reports</a><a href="#l11">11 &nbsp; Modules, packages and imports</a><a href="#l12">12 &nbsp; Working with an HTTP API</a><a href="#l13">13 &nbsp; Async programming</a><a href="#l14">14 &nbsp; Type hints, logging and debugging</a><a href="#l15">15 &nbsp; Train a tiny message classifier</a></nav><section id="l1"><small>Lesson 01 / 15</small><h2>Your first prediction</h2><p>A program is a sequence of instructions. Python runs them from top to bottom. A line starting with # is a comment. print() shows a value. Type the first two lines yourself and run them before adding the rest.</p><p>A variable names a value. The right side of = is evaluated first. Quotes create text (str). A count like 8 is an int, a decimal like 0.75 is a float, and True and False are bool values. Use type(value) to inspect a type.</p><p>Imagine a system that scores messages. A feature is an input, such as message length. A label is the answer we want, such as spam. Here we supply the score ourselves. A threshold is the cutoff for a decision. Later we will learn from labelled messages.</p><h3>Run · lesson_01.py</h3><div class="highlight"><pre><span></span><span class="n">message</span> <span class="o">=</span> <span class="s2">"Win a free ticket"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<span class="n">word_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+<span class="n">score</span> <span class="o">=</span> <span class="mf">0.75</span>
+<span class="n">threshold</span> <span class="o">=</span> <span class="mf">0.70</span>
+<span class="n">is_spam</span> <span class="o">=</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="n">threshold</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word_count</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">word_count</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Score </span><span class="si">{</span><span class="n">score</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> | Spam? </span><span class="si">{</span><span class="n">is_spam</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">Win a free ticket
+4 &lt;class &#x27;int&#x27;&gt;
+Score 75% | Spam? True</pre><p>split() breaks the text at whitespace. len() counts the four pieces. &gt;= compares two numbers and gives True. The f before the string lets Python insert values inside braces. :.0% displays 0.75 as 75%.</p><aside><b>Your turn</b><p>Change the score to the text &#x27;0.65&#x27;. Convert it to a number and test the same cutoff. What happens at exactly 0.70?</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="n">score</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"0.65"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">score</span> <span class="o">&gt;=</span> <span class="mf">0.70</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mf">0.70</span> <span class="o">&gt;=</span> <span class="mf">0.70</span><span class="p">)</span>  <span class="c1"># True because equality counts</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l2"><small>Lesson 02 / 15</small><h2>Decisions and loops</h2><p>Use if, elif and else when only one branch should run. Python tests them in order and stops at the first match. Indent the body by four spaces. == tests equality. Combine conditions with and, or and not.</p><p>A list holds several values in order. A for loop takes one item at a time. A while loop repeats as long as a condition stays true. Change something inside it so it can finish. range(3) produces 0, 1, 2.</p><p>Use + for addition, - for subtraction, * for multiplication, / for division, ** for powers and % for remainder. The expression count += 1 adds one to the current count.</p><h3>Run · lesson_02.py</h3><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">]</span>
+<span class="n">flagged</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mf">0.7</span><span class="p">:</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="s2">"spam"</span>
+        <span class="n">flagged</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mf">0.4</span><span class="p">:</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="s2">"review"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="s2">"normal"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="n">decision</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Flagged fraction"</span><span class="p">,</span> <span class="n">flagged</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+<span class="n">attempt</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">attempt</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+    <span class="n">attempt</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Attempt"</span><span class="p">,</span> <span class="n">attempt</span><span class="p">)</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">0.2 normal
+0.5 review
+0.7 spam
+0.9 spam
+Flagged fraction 0.5
+Attempt 1
+Attempt 2</pre><p>At 0.7 the first condition succeeds, so the review branch is skipped. Two flags divided by four scores gives 0.5. The final print inside while runs twice.</p><aside><b>Your turn</b><p>Count scores in the review range from 0.4 inclusive to 0.7 exclusive. Test both boundaries.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.39</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.69</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="mf">0.4</span> <span class="o">&lt;=</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mf">0.7</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>  <span class="c1"># 2</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l3"><small>Lesson 03 / 15</small><h2>Functions you can reuse</h2><p>def defines a function. Parameters are the names inside its definition. Arguments are the actual values supplied when you call it. A default value makes an argument optional. Variables created inside a function are usually local to that call.</p><p>return ends a call and gives a value back to the caller. print displays something. If a function reaches the end without return, the caller gets None. Separate calculation from display so another part of the program can reuse the result.</p><h3>Run · lesson_03.py</h3><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">classify</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.7</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="n">cutoff</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"spam"</span>
+    <span class="k">return</span> <span class="s2">"normal"</span>
+
+<span class="n">label</span> <span class="o">=</span> <span class="n">classify</span><span class="p">(</span><span class="mf">0.65</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classify</span><span class="p">(</span><span class="mf">0.65</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.6</span><span class="p">))</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">normal
+spam</pre><p>The same score produces different labels when the cutoff changes. The second return runs only when the first one was skipped.</p><aside><b>Your turn</b><p>Write accuracy(correct, total) to return the fraction correct. Return None for zero examples. Try 3 out of 4 and 0 out of 0.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">accuracy</span><span class="p">(</span><span class="n">correct</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">total</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">correct</span> <span class="o">/</span> <span class="n">total</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">accuracy</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">accuracy</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l4"><small>Lesson 04 / 15</small><h2>Choosing a data structure</h2><p>Use a list for an ordered batch that can change. Indexing begins at 0. A slice like [:2] stops before index 2. append changes a list in place. Assigning another name to the list shares it. Use .copy() for a separate shallow copy.</p><p>A dictionary maps unique keys to values. Use it for a record or a frequency table. A tuple keeps a fixed sequence, useful for a pair of coordinates or a labelled example. A set stores unique items and supports membership tests and intersections. Use set() for an empty set. {} creates an empty dictionary.</p><h3>Run · lesson_04.py</h3><div class="highlight"><pre><span></span><span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"free free ticket"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"spam"</span><span class="p">}</span>
+<span class="n">pair</span> <span class="o">=</span> <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"label"</span><span class="p">])</span>
+<span class="n">text</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">pair</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="n">words</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"today"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">words</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">words</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
+    <span class="n">counts</span><span class="p">[</span><span class="n">word</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>
+<span class="n">vocabulary</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">vocabulary</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"free"</span> <span class="ow">in</span> <span class="n">vocabulary</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">free [&#x27;free&#x27;, &#x27;free&#x27;] today
+{&#x27;free&#x27;: 2, &#x27;ticket&#x27;: 1, &#x27;today&#x27;: 1}
+[&#x27;free&#x27;, &#x27;ticket&#x27;, &#x27;today&#x27;]
+True spam</pre><p>Unpacking assigns the two elements of pair to text and label. get returns 0 for an unseen word. The second free increases its count to 2. sorted makes the display order predictable.</p><aside><b>Your turn</b><p>Find words shared by &#x27;free ticket today&#x27; and &#x27;free lunch today&#x27;. Then find words only in the first message.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"free ticket today"</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"free lunch today"</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">))</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l5"><small>Lesson 05 / 15</small><h2>Cleaning a batch of text</h2><p>A list comprehension reads as ‘produce this value for each item that meets this condition’. Start with a normal loop when the logic is complex. A dictionary comprehension creates key and value pairs. A set comprehension keeps unique results.</p><p>A lambda is a short function containing one expression. map applies a function to each item. filter keeps items when a function returns a truthy value. Both return iterators, so list() collects the results for display. Empty strings count as false.</p><h3>Run · lesson_05.py</h3><div class="highlight"><pre><span></span><span class="n">raw</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"  WIN "</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="s2">"Free"</span><span class="p">,</span> <span class="s2">"WIN"</span><span class="p">]</span>
+<span class="n">clean</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">raw</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">clean</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">s</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">clean</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">({</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">clean</span><span class="p">}))</span>
+
+<span class="n">normalized</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">raw</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">normalized</span><span class="p">)))</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">[&#x27;win&#x27;, &#x27;free&#x27;, &#x27;win&#x27;]
+{&#x27;win&#x27;: 3, &#x27;free&#x27;: 4}
+[&#x27;free&#x27;, &#x27;win&#x27;]
+[&#x27;win&#x27;, &#x27;free&#x27;, &#x27;win&#x27;]</pre><p>strip removes surrounding whitespace and lower normalizes case. The blank becomes an empty string and is dropped. The list keeps two copies of win. The dictionary has one entry per key.</p><aside><b>Your turn</b><p>Rewrite the first comprehension as a for loop. Keep only words with at least four characters.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"  WIN "</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="s2">"Free"</span><span class="p">,</span> <span class="s2">"WIN"</span><span class="p">]:</span>
+    <span class="n">word</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l6"><small>Lesson 06 / 15</small><h2>Iterators, generators and decorators</h2><p>An iterable is something you can loop over. iter() gives you an iterator that remembers its position. next() requests one value. At the end it raises StopIteration unless you supply a default. A for loop handles that stopping point automatically.</p><p>A generator function uses yield to give back one item and pause. The next request resumes it. This is useful for reading large files one line at a time. A generator can be exhausted. Create a new one to start over.</p><p>A decorator takes a function and returns a replacement. @announce means clean = announce(clean). The wrapper below adds a message around each call. *args collects positional arguments and **kwargs collects named arguments. wraps preserves the original function&#x27;s name and documentation.</p><h3>Run · lesson_06.py</h3><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">announce</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+    <span class="nd">@wraps</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Calling"</span><span class="p">,</span> <span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">fn</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="nd">@announce</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">clean</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">stream</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">yield</span> <span class="n">clean</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+
+<span class="n">items</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">stream</span><span class="p">([</span><span class="s2">" Hi "</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">" FREE "</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="s2">"finished"</span><span class="p">))</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">Calling clean
+hi
+Calling clean
+[&#x27;free&#x27;]
+finished</pre><p>Creating items does no cleaning yet. The first next triggers one call. list consumes the remaining message. The final next uses the default.</p><aside><b>Your turn</b><p>Write a generator that yields the squares of 1, 2 and 3. Print it as a list twice using the same generator object.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">squares</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">n</span> <span class="o">**</span> <span class="mi">2</span>
+
+<span class="n">values</span> <span class="o">=</span> <span class="n">squares</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>  <span class="c1"># exhausted</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l7"><small>Lesson 07 / 15</small><h2>Classes and model objects</h2><p>A class describes a kind of object. Each object can keep its own state. __init__ sets the starting state. self refers to the object receiving the call. A method is a function defined in a class.</p><p>Inheritance lets a child class use or extend the parent class. Abstraction lets a caller use a shared operation like predict without depending on how each model works. ABC and abstractmethod require concrete subclasses to implement that operation.</p><h3>Run · lesson_07.py</h3><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Model</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">KeywordModel</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">keyword</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">keyword</span> <span class="o">=</span> <span class="n">keyword</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">keyword</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+            <span class="k">return</span> <span class="s2">"spam"</span>
+        <span class="k">return</span> <span class="s2">"normal"</span>
+
+<span class="n">first</span> <span class="o">=</span> <span class="n">KeywordModel</span><span class="p">(</span><span class="s2">"free"</span><span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">KeywordModel</span><span class="p">(</span><span class="s2">"win"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="s2">"Free lunch"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">second</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="s2">"Free lunch"</span><span class="p">))</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">spam
+normal</pre><p>The two objects use the same method and keep different keywords. The rule is hand-written. It can wrongly flag an ordinary invitation to lunch.</p><aside><b>Your turn</b><p>Add a second Model subclass that always predicts normal. This gives a simple baseline to compare against. Run under the example above.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Baseline</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"normal"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">Baseline</span><span class="p">()</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="s2">"Free lunch"</span><span class="p">))</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l8"><small>Lesson 08 / 15</small><h2>Environments and dependencies</h2><p>A virtual environment keeps a project&#x27;s Python packages separate. In PowerShell, open this course folder and run the setup commands at the top of the guide. venv creates the environment. pip installs packages. requirements.txt lists the packages and allowed versions. Using the environment&#x27;s python.exe explicitly works without activation.</p><p>A .env file stores local settings as KEY=value lines. Copy .env.example to .env if you want to change the threshold. Never put real secrets in shared examples. This folder&#x27;s .gitignore excludes .env and .venv. A .env file is plain text.</p><p>The example uses python-dotenv. Environment variables are strings. Convert numeric settings before doing arithmetic. load_dotenv keeps an existing environment value by default.</p><h3>Run · lesson_08.py</h3><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+
+<span class="n">load_dotenv</span><span class="p">(</span><span class="s2">".env"</span><span class="p">)</span>
+<span class="n">cutoff</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"COURSE_CUTOFF"</span><span class="p">,</span> <span class="s2">"0.70"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Using a virtual environment?"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">prefix</span> <span class="o">!=</span> <span class="n">sys</span><span class="o">.</span><span class="n">base_prefix</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cutoff"</span><span class="p">,</span> <span class="n">cutoff</span><span class="p">)</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">Using a virtual environment? True
+Cutoff 0.7</pre><p>The output shown uses the example defaults. In a notebook you may see False if its kernel runs outside a virtual environment.</p><aside><b>Your turn</b><p>Read COURSE_BATCH_SIZE as an integer with a default of 8. Print twice its value.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="n">batch_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"COURSE_BATCH_SIZE"</span><span class="p">,</span> <span class="s2">"8"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">batch_size</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l9"><small>Lesson 09 / 15</small><h2>Handling bad input</h2><p>A traceback shows where an error happened. Read the final line for the exception type and message, then find the line in your own code. Use raise when a value breaks a rule. Put the operation that could fail inside try. Catch specific exceptions with except.</p><p>else runs on success. finally runs on the way out whether the operation succeeds or fails. For files, a with block handles closing automatically. Keep rejected records visible so you can investigate data quality.</p><h3>Run · lesson_09.py</h3><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">parse_score</span><span class="p">(</span><span class="n">raw</span><span class="p">):</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"score outside [0, 1]"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+<span class="k">for</span> <span class="n">raw</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"0.8"</span><span class="p">,</span> <span class="s2">"oops"</span><span class="p">,</span> <span class="s2">"1.2"</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">parse_score</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Rejected"</span><span class="p">,</span> <span class="n">raw</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Accepted"</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Checked one row"</span><span class="p">)</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">Accepted 0.8
+Checked one row
+Rejected oops could not convert string to float: &#x27;oops&#x27;
+Checked one row
+Rejected 1.2 score outside [0, 1]
+Checked one row</pre><p>float fails on oops. The explicit raise rejects 1.2 even though conversion worked. Both errors reach the same handler.</p><aside><b>Your turn</b><p>Using parse_score, collect valid values from [&#x27;0&#x27;, &#x27;-1&#x27;, &#x27;1&#x27;, &#x27;bad&#x27;]. Count rejected rows.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="n">valid</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">rejected</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">raw</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"0"</span><span class="p">,</span> <span class="s2">"-1"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"bad"</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">valid</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">parse_score</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="n">rejected</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">valid</span><span class="p">,</span> <span class="n">rejected</span><span class="p">)</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l10"><small>Lesson 10 / 15</small><h2>Files for datasets and reports</h2><p>A path identifies a file. These examples create or replace only their own files inside practice_output in your current folder. TXT stores plain text. CSV represents rows with columns. JSON stores nested objects and lists. PDF preserves a page layout and text extraction can lose reading order. Scanned pages may need optical character recognition.</p><p>Use UTF-8 for text. Opening in w mode replaces previous contents, a appends and r reads. with closes the file even if processing fails. CSV readers return strings. Convert numerical fields explicitly. JSON dumps encodes a Python value as text and loads decodes it.</p><p>Run setup first for fpdf2 (imported as fpdf) and pypdf. This example creates its own PDF so you can practise without downloading a document.</p><h3>Run · lesson_10.py</h3><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fpdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">FPDF</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pypdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">PdfReader</span>
+
+<span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"practice_output"</span><span class="p">)</span>
+<span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">txt</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"sample.txt"</span>
+<span class="n">txt</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"Free ticket</span><span class="se">\n</span><span class="s2">Team lunch"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="n">txt</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+
+<span class="n">table</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"sample.csv"</span>
+<span class="k">with</span> <span class="n">table</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">])</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"spam"</span><span class="p">])</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="n">lines</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"normal"</span><span class="p">])</span>
+<span class="k">with</span> <span class="n">table</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">file</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"sample.json"</span>
+<span class="n">data</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">records</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">records</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="s2">"label"</span><span class="p">])</span>
+
+<span class="n">report</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"sample.pdf"</span>
+<span class="n">pdf</span> <span class="o">=</span> <span class="n">FPDF</span><span class="p">()</span>
+<span class="n">pdf</span><span class="o">.</span><span class="n">add_page</span><span class="p">()</span>
+<span class="n">pdf</span><span class="o">.</span><span class="n">set_font</span><span class="p">(</span><span class="s2">"Helvetica"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">pdf</span><span class="o">.</span><span class="n">cell</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Messages processed: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">pdf</span><span class="o">.</span><span class="n">output</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">report</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">PdfReader</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">report</span><span class="p">))</span><span class="o">.</span><span class="n">pages</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">extract_text</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">[&#x27;Free ticket&#x27;, &#x27;Team lunch&#x27;]
+{&#x27;text&#x27;: &#x27;Free ticket&#x27;, &#x27;label&#x27;: &#x27;spam&#x27;}
+normal
+Messages processed: 2</pre><p>The first CSV row becomes dictionary keys. records[1] selects the second record. pages[0] selects the first PDF page.</p><aside><b>Your turn</b><p>Read the JSON file again and print only the messages labelled spam.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="n">saved</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">saved</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"spam"</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l11"><small>Lesson 11 / 15</small><h2>Modules, packages and imports</h2><p>A module is a Python file you can import. A package groups related modules. Here you will create practice_output/textkit with an __init__.py file and a cleaning.py module. A dotted import follows that structure.</p><p>When you import a module, Python executes its top-level statements once per interpreter session under normal use. Put demo calls under if __name__ == &quot;__main__&quot; so importing a function does not run the demo. Avoid naming your files json.py or requests.py because those names can hide installed modules.</p><h3>Run · lesson_11.py</h3><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">package</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"practice_output/textkit"</span><span class="p">)</span>
+<span class="n">package</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="p">(</span><span class="n">package</span> <span class="o">/</span> <span class="s2">"__init__.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">source</span> <span class="o">=</span> <span class="s2">"""def normalize(text):</span>
+<span class="s2">    return text.strip().lower()</span>
+
+<span class="s2">if __name__ == "__main__":</span>
+<span class="s2">    print(normalize("Demo"))</span>
+<span class="s2">"""</span>
+<span class="p">(</span><span class="n">package</span> <span class="o">/</span> <span class="s2">"cleaning.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice_output.textkit.cleaning</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"  HELLO  "</span><span class="p">))</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">hello</pre><p>Only hello appears. The guarded demo belongs to cleaning.py and runs when you execute that file directly. Restart the interpreter after editing an already imported module.</p><aside><b>Your turn</b><p>Import the cleaning module with the alias cl and use it on &#x27; AI &#x27;.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">practice_output.textkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">cleaning</span> <span class="k">as</span> <span class="n">cl</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cl</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">" AI "</span><span class="p">))</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l12"><small>Lesson 12 / 15</small><h2>Working with an HTTP API</h2><p>An API lets programs exchange requests and responses. GET reads data. POST submits data. PUT typically replaces a resource, PATCH updates part of it and DELETE removes it. The service defines which operations are supported.</p><p>This demo starts a temporary practice server on your computer. Focus on the client code below. requests sends a dictionary as JSON with json=. A timeout limits waiting. raise_for_status reports HTTP errors such as 404 or 500. A successful HTTP response can still contain unexpected data. Check the decoded fields.</p><p>The helper is included in the notebook and the course folder. No internet connection is needed after package installation.</p><h3>Run · lesson_12.py</h3><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">local_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">practice_server</span>
+
+<span class="k">with</span> <span class="n">practice_server</span><span class="p">()</span> <span class="k">as</span> <span class="n">url</span><span class="p">:</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">info</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+
+    <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"free ticket"</span><span class="p">}</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"words"</span><span class="p">])</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">200 {&#x27;service&#x27;: &#x27;word count&#x27;}
+2</pre><p>The GET response describes the service. The POST body carries a message and the server counts two words. response.json() returns a Python dictionary here.</p><aside><b>Your turn</b><p>Send a second message with three words. Verify the count with assert.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">practice_server</span><span class="p">()</span> <span class="k">as</span> <span class="n">url</span><span class="p">:</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"learn AI today"</span><span class="p">},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">reply</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">reply</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"words"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Count verified"</span><span class="p">)</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l13"><small>Lesson 13 / 15</small><h2>Async programming</h2><p>Calling an async def function creates a coroutine. await lets the current task pause until an operation finishes. The event loop can run other ready tasks during the wait. This helps when many operations spend time waiting for data.</p><p>asyncio.gather schedules several coroutines and returns results in input order. Here sleep simulates waiting for a response. CPU-heavy model training generally needs other strategies. A regular requests.get call would block this loop.</p><p>In a script asyncio.run starts and closes the loop. A notebook already has a running loop, so the notebook version uses await main().</p><h3>Run · lesson_13.py</h3><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fetch_label</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span>
+        <span class="n">fetch_label</span><span class="p">(</span><span class="s2">"first"</span><span class="p">),</span>
+        <span class="n">fetch_label</span><span class="p">(</span><span class="s2">"second"</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">[&#x27;FIRST&#x27;, &#x27;SECOND&#x27;]</pre><p>Both tasks can wait at the same time. Writing two separate await calls in sequence would finish the first before starting the second.</p><aside><b>Your turn</b><p>Schedule three calls using a comprehension and gather. The * expands the list into separate arguments.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">batch</span><span class="p">():</span>
+    <span class="n">jobs</span> <span class="o">=</span> <span class="p">[</span><span class="n">fetch_label</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="n">jobs</span><span class="p">))</span>
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">batch</span><span class="p">())</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l14"><small>Lesson 14 / 15</small><h2>Type hints, logging and debugging</h2><p>Type hints tell readers and tools what values are expected. Python does not automatically enforce them. Logging records events with levels like DEBUG, INFO, WARNING and ERROR. Avoid logging private messages or credentials.</p><p>To debug a wrong label, try the smallest failing input. Inspect score and cutoff before the comparison. In a terminal script, insert breakpoint() before return. At the prompt enter p score, p cutoff, then n for the next line or c to continue. Remove the breakpoint when finished.</p><p>pytest finds functions starting with test_ in files such as test_model.py. An assert statement checks an expectation. A useful test targets the exact boundary where a decision changes.</p><h3>Run · lesson_14.py</h3><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(levelname)s</span><span class="s2"> </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">flagged</span><span class="p">(</span><span class="n">score</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">cutoff</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.7</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Checking score </span><span class="si">%.2f</span><span class="s2">"</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="n">cutoff</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_boundary</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">flagged</span><span class="p">(</span><span class="mf">0.70</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">flagged</span><span class="p">(</span><span class="mf">0.69</span><span class="p">)</span>
+
+<span class="n">test_boundary</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Boundary checks passed"</span><span class="p">)</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">INFO Checking score 0.70
+INFO Checking score 0.69
+Boundary checks passed</pre><p>If you accidentally write &gt; instead of &gt;=, the first assertion fails. Logs may appear separately in a notebook. The project below includes a complete pytest file.</p><aside><b>Your turn</b><p>Write a test showing that changing the cutoff changes the decision for 0.65.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_custom_cutoff</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">flagged</span><span class="p">(</span><span class="mf">0.65</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">flagged</span><span class="p">(</span><span class="mf">0.65</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)</span>
+
+<span class="n">test_custom_cutoff</span><span class="p">()</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><section id="l15"><small>Lesson 15 / 15</small><h2>Train a tiny message classifier</h2><p>Supervised learning uses examples with known labels. Here each message becomes a set of lowercase words. Those words are its features. During training we store labelled examples. During prediction we find the example with the largest fraction of shared words. This is one-nearest-neighbour classification.</p><p>Similarity = number of shared words / number of distinct words in either message. For ‘free ticket’ and ‘win free ticket’ the overlap is 2 and the union is 3, so the score is 2/3. This measures overlap, not the probability of spam.</p><p>Keep test messages separate from training. We use the first match to break ties and return unknown when no words match. Count unknowns as wrong here. Compare with a baseline that always chooses normal. A four-message test is a learning exercise and cannot establish real-world reliability.</p><h3>Run · model.py</h3><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">features</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">features</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">text</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="n">features</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="n">best_score</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">best_label</span> <span class="o">=</span> <span class="s2">"unknown"</span>
+    <span class="k">for</span> <span class="n">words</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">model</span><span class="p">:</span>
+        <span class="n">union</span> <span class="o">=</span> <span class="n">query</span> <span class="o">|</span> <span class="n">words</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">union</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">query</span> <span class="o">&amp;</span> <span class="n">words</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">union</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">best_score</span><span class="p">:</span>
+            <span class="n">best_label</span> <span class="o">=</span> <span class="n">label</span>
+            <span class="n">best_score</span> <span class="o">=</span> <span class="n">score</span>
+    <span class="k">return</span> <span class="n">best_label</span>
+
+<span class="n">training</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"win free ticket"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"claim cash prize"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"team meeting today"</span><span class="p">,</span> <span class="s2">"normal"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"lunch with friends"</span><span class="p">,</span> <span class="s2">"normal"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">testing</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"free ticket"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"claim prize"</span><span class="p">,</span> <span class="s2">"spam"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"team meeting"</span><span class="p">,</span> <span class="s2">"normal"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"free lunch"</span><span class="p">,</span> <span class="s2">"normal"</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">train</span><span class="p">(</span><span class="n">training</span><span class="p">)</span>
+    <span class="n">correct</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">baseline</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">text</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">testing</span><span class="p">:</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">predict</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">actual</span><span class="p">,</span> <span class="s2">"| expected"</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">actual</span> <span class="o">==</span> <span class="n">expected</span><span class="p">:</span>
+            <span class="n">correct</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">expected</span> <span class="o">==</span> <span class="s2">"normal"</span><span class="p">:</span>
+            <span class="n">baseline</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Model accuracy </span><span class="si">{</span><span class="n">correct</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">testing</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Baseline accuracy </span><span class="si">{</span><span class="n">baseline</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">testing</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<h3>Expected output</h3><pre class="out">free ticket -&gt; spam | expected spam
+claim prize -&gt; spam | expected spam
+team meeting -&gt; normal | expected normal
+free lunch -&gt; spam | expected normal
+Model accuracy 75%
+Baseline accuracy 50%</pre><p>Free lunch ties two examples at 1/4. The earlier spam example wins, creating a false positive. The model gets 3 out of 4 correct. The baseline gets 2. Reordering tied examples can change the result.</p><aside><b>Your turn</b><p>Try a message with no familiar words. Then reverse the training order and predict free lunch again. Explain both answers before running.</p><details><summary>Show solution</summary><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">train</span><span class="p">(</span><span class="n">training</span><span class="p">),</span> <span class="s2">"blue ocean"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict</span><span class="p">(</span><span class="n">train</span><span class="p">(</span><span class="n">training</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"free lunch"</span><span class="p">))</span>
+</pre></div>
+</details></aside><p><a href="#top">Back to contents ↑</a></p></section><h2>Check your project</h2><p>Run these commands in the course folder. The four tests cover tokenization, predictions, unfamiliar inputs and ties.</p><pre>.\.venv\Scripts\python.exe model.py
+.\.venv\Scripts\python.exe -m pytest -q</pre><p>Next, create a separate CSV of fresh labelled messages. Load it using lesson 10. Count false positives and missed spam separately. Decide which error costs more before changing your rule. Keep a fresh test set for the final evaluation.</p></main></html>
